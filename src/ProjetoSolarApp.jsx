@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackLead } from "./lib/tracking";
 
 const onlyDigits = (value) => value.replace(/\D/g, "");
 
@@ -143,6 +144,7 @@ export default function ProjetoSolarApp() {
 
       setSubmitted(true);
       setSubmitError("");
+      trackLead("projeto_solar");
     } catch {
       setSubmitError("Não foi possível enviar seus dados agora. Tente novamente.");
       return;

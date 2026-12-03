@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createLead } from "./lib/leadsApi";
+import { trackLead, trackWhatsAppClick } from "./lib/tracking";
 
 const INDICATOR_CODES_KEY = "lr_indicator_codes_v1";
 
@@ -160,6 +161,8 @@ export default function App() {
       return;
     }
 
+    trackLead("indicacao");
+
     const message = [
       "Olá! Nova indicação recebida:",
       `Indicador: ${indicatorName}`,
@@ -223,7 +226,7 @@ export default function App() {
             <a href="/portal.html" target="_blank" rel="noreferrer">Portal Indicadores</a>
           </nav>
 
-          <a className="topCta" href={whatsapp} target="_blank" rel="noreferrer">Fale conosco</a>
+          <a className="topCta" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("topo")}>Fale conosco</a>
         </div>
       </header>
 
@@ -237,7 +240,7 @@ export default function App() {
             eficiência e economia para o seu negócio.
           </p>
           <div className="heroBtns">
-            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Fale com um especialista</a>
+            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("banner_principal")}>Fale com um especialista</a>
             <a className="btn light" href="#contato">Solicite seu orçamento</a>
           </div>
         </div>
@@ -254,7 +257,7 @@ export default function App() {
           <span className="sectionTag">SERVIÇOS DA EMPRESA</span>
           <div className="sectionHead">
             <h2>Soluções Elétricas e Solares de Alta Performance para o seu negócio</h2>
-            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Fale com um especialista</a>
+            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("servicos")}>Fale com um especialista</a>
           </div>
 
           <div className="cards">
@@ -264,7 +267,7 @@ export default function App() {
                 <div className="cardBody">
                   <h3>{service.title}</h3>
                   <p>{service.desc}</p>
-                  <a href={whatsapp} target="_blank" rel="noreferrer">Solicitar orçamento</a>
+                  <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick(`orcamento: ${service.title}`)}>Solicitar orçamento</a>
                 </div>
               </article>
             ))}
@@ -283,7 +286,7 @@ export default function App() {
               Com mais de 17 anos de história, atuamos com projetos de energia solar, subestações,
               laudos técnicos e instalações industriais, oferecendo soluções completas e personalizadas.
             </p>
-            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Fale Conosco</a>
+            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("sobre")}>Fale Conosco</a>
           </div>
         </section>
 
@@ -403,7 +406,7 @@ export default function App() {
         <section id="contato" className="container finalCta">
           <h2>Pronto para transformar a energia do seu negócio?</h2>
           <p>E-mail: engenharialrsolar@gmail.com • Suporte: (82) 9939-0131</p>
-          <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Fale conosco agora via WhatsApp</a>
+          <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("contato")}>Fale conosco agora via WhatsApp</a>
         </section>
       </main>
 
